@@ -57,7 +57,9 @@ export class NavbarComponent implements OnInit {
       const el = document.getElementById(id);
       if (el && window.scrollY >= el.offsetTop - 120) current = id;
     });
-    this.activeSection = current;
+    // Contacto es corto y nunca llega arriba: al tocar el final de la página, es la sección activa.
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    this.activeSection = atBottom ? sections[sections.length - 1] : current;
   }
 
   navigate(e: Event, href: string): void {

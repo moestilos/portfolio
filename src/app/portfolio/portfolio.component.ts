@@ -1,4 +1,4 @@
-import { Component, OnInit, HostListener } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NavbarComponent } from '../components/navbar/navbar.component';
 import { HeroComponent } from '../components/hero/hero.component';
@@ -8,7 +8,6 @@ import { AboutComponent } from '../components/about/about.component';
 import { ExperienceComponent } from '../components/experience/experience.component';
 import { ContactComponent } from '../components/contact/contact.component';
 import { FooterComponent } from '../components/footer/footer.component';
-import { SupabaseService } from '../services/supabase.service';
 
 const BACK_TOP_FROM_PX = 600;
 
@@ -43,15 +42,8 @@ const BACK_TOP_FROM_PX = 600;
     </button>
   `,
 })
-export class PortfolioComponent implements OnInit {
+export class PortfolioComponent {
   showBackTop = false;
-
-  constructor(private supa: SupabaseService) {}
-
-  ngOnInit(): void {
-    // Cuenta la visita (una vez por sesión del navegador)
-    this.supa.trackPageView();
-  }
 
   @HostListener('window:scroll')
   onScroll(): void {

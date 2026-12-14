@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { SupabaseService } from '../../services/supabase.service';
 
 const TILT_X_DEG = 4;
 const TILT_Y_DEG = 5;
@@ -15,16 +14,13 @@ export class HeroComponent {
   rx = '0deg';
   ry = '0deg';
 
+  // Cifras comprobables (CV y proyectos), no adornos.
   stats = [
-    { num: '4', label: 'Proyectos destacados' },
-    { num: '20+', label: 'Tecnologías' },
-    { num: '2+', label: 'Años de experiencia' },
+    { num: '2', label: 'Productos propios en producción' },
+    { num: '17.517', label: 'Productos migrados al 99,98\u00a0%' },
+    { num: '2+', label: 'Años en proyectos reales' },
   ];
   nowStack = ['Angular', 'n8n', 'IA'];
-
-  constructor(private supa: SupabaseService) {}
-
-  trackCv(): void { this.supa.trackCvDownload(); }
 
   // Inclinación suave de la foto siguiendo el ratón (como el escaparate de Aguilera Studio).
   tilt(e: PointerEvent): void {

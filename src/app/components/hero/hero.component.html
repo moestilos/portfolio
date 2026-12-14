@@ -3,7 +3,6 @@
     <div>
       <span class="hero-badge fx-up" style="--i:0"><span class="live"></span>Abierto a nuevos proyectos y oportunidades</span>
 
-      <p class="hero-hi fx-up" style="--i:1">Hola, soy</p>
       <h1 class="name fx-up" style="--i:1">Guillermo Mateos</h1>
       <p class="hero-role fx-up" style="--i:2">Desarrollador full-stack <span class="mut">· Automatización e IA</span></p>
 
@@ -23,7 +22,7 @@
           Ver proyectos
           <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
         </a>
-        <a class="btn btn-o" href="images/Guillermo Mateos Santos CV.pdf" download (click)="trackCv()">
+        <a class="btn btn-o" href="images/Guillermo Mateos Santos CV.pdf" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>
           Descargar CV
         </a>
@@ -38,12 +37,12 @@
 
     <div class="stage fx-pop" style="--i:2" (pointermove)="tilt($event)" (pointerleave)="untilt()">
       <div class="frame" [style.--rx]="rx" [style.--ry]="ry">
-        <img src="images/guillermo.webp" alt="Guillermo Mateos" width="720" height="900" fetchpriority="high">
+        <img src="images/guillermo.webp" alt="Retrato de Guillermo Mateos" width="720" height="900" fetchpriority="high">
       </div>
       <div class="now">
         <span class="now-k"><span class="live"></span>Ahora</span>
         <b>Aguilera Studio</b>
-        <small>Con Ismael Piña: webs, apps y automatizaciones para pymes en Sevilla</small>
+        <small>Mi estudio: webs, apps y automatizaciones para pymes en Sevilla</small>
         <div class="tags">@for (t of nowStack; track t) {<span class="tag">{{ t }}</span>}</div>
       </div>
     </div>

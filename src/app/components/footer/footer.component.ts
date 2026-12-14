@@ -14,9 +14,10 @@ import { CommonModule } from '@angular/common';
       </a>
       <nav aria-label="Pie">
         <a href="#projects">Proyectos</a>
-        <a href="#skills">Stack</a>
         <a href="#experience">Trayectoria</a>
+        <a href="#skills">Stack</a>
         <a href="#contact">Contacto</a>
+        <a href="https://www.linkedin.com/in/guillermo-mateos-de-los-santos-aguilera-02427b260/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/moestilos" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <span>© {{ year }} Guillermo Mateos</span>

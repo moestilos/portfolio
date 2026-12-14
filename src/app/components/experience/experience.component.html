@@ -3,34 +3,31 @@
     <div class="sec-head" reveal>
       <span class="sec-num"><b>02</b> Trayectoria</span>
       <h2 class="h2">Mi camino <span class="mut">hasta aquí.</span></h2>
-      <p>Experiencia y formación que me han dado las bases para trabajar en proyectos reales.</p>
+      <p>Empresas, clientes y formación: dónde he aprendido a llevar un proyecto de la idea a producción.</p>
     </div>
 
-    <div class="ind tl-tabs" role="tablist" aria-label="Filtrar trayectoria" [style.--n]="tabs.length" [style.--i]="tabIndex">
-      <span class="ind-pill" aria-hidden="true"></span>
-      @for (tab of tabs; track tab.key) {
-        <button type="button" role="tab" [attr.aria-selected]="activeTab === tab.key" (click)="activeTab = tab.key">{{ tab.label }}</button>
-      }
-    </div>
-
-    <ol class="tl">
-      @for (item of filteredItems; track activeTab + item.title + item.place; let i = $index) {
-        <li class="tl-it" [style.--i]="i">
-          <div class="tl-when">
-            <time>{{ item.date }}</time>
-            <span class="badge" [class.work]="item.type === 'work'">{{ item.badge }}</span>
-          </div>
-          <div>
-            <div class="tl-top">
-              <h3>{{ item.title }}</h3>
-              @if (item.current) {<span class="now-badge"><span class="live"></span>En curso</span>}
-            </div>
-            <span class="tl-place">{{ item.place }}</span>
-            <p>{{ item.desc }}</p>
-            <div class="tags">@for (t of item.tags; track t) {<span class="tag">{{ t }}</span>}</div>
-          </div>
-        </li>
-      }
-    </ol>
+    @for (g of groups; track g.title) {
+      <div class="cv" reveal>
+        <h3 class="cv-h">{{ g.title }}</h3>
+        <ol class="cv-list">
+          @for (item of g.items; track item.title + item.place) {
+            <li class="cv-it">
+              <div class="cv-top">
+                <div>
+                  <h4>{{ item.title }}</h4>
+                  <span class="cv-place">{{ item.place }} <span class="badge">{{ item.badge }}</span></span>
+                </div>
+                <span class="cv-when" [class.on]="item.current">
+                  @if (item.current) {<span class="live" aria-hidden="true"></span>}
+                  <time>{{ item.date }}</time>
+                </span>
+              </div>
+              <p>{{ item.desc }}</p>
+              <div class="tags">@for (t of item.tags; track t) {<span class="tag">{{ t }}</span>}</div>
+            </li>
+          }
+        </ol>
+      </div>
+    }
   </div>
 </section>

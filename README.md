@@ -1,47 +1,29 @@
-# Portfolio Personal - moestilos
+# Portfolio · Guillermo Mateos
 
+Mi web personal: proyectos, trayectoria, stack y contacto.
 
+**En producción:** https://portfolio-one-lovat-83.vercel.app
 
-## 🚀 Descripción
-Mi portfolio personal donde muestro mi experiencia como desarrollador y los proyectos en los que he trabajado. Construido con tecnologías modernas y un diseño minimalista enfocado en la experiencia de usuario.
+## Stack
 
-## ✨ Características
-- Diseño responsivo y moderno
-- Animaciones suaves y transiciones elegantes
-- Modo oscuro por defecto con tema personalizado
-- Secciones organizadas para mostrar experiencia y proyectos
-- Optimizado para SEO
-- Navegación fluida entre secciones
+- Angular 17 con componentes standalone
+- CSS propio con tokens de diseño, tema claro y oscuro, y Tailwind
+- Fuente Geist alojada en el propio sitio, sin peticiones a terceros
+- Despliegue en Vercel al publicar en `main`
 
-## 🛠 Tecnologías
-- HTML5
-- JavaScript
-- TailwindCSS
-- CSS3
-- Custom Web Components
+## Desarrollo
 
-
-
-## 📁 Estructura del Proyecto
-```
-portfolio/
-├── src/
-│   ├── components/
-│   ├── styles/
-│   └── utils/
-├── public/
-│   └── assets/
-├── index.html
-└── README.md
+```bash
+npm install
+npm start        # http://localhost:4200
+npm run build    # genera dist/portfolio/browser
 ```
 
-## 🤝 Contribuciones
-Las sugerencias y pull requests son bienvenidas. Para cambios importantes, por favor abre primero un issue para discutir qué te gustaría cambiar.
+## Estructura
 
-## 📝 Licencia
-[MIT](https://choosealicense.com/licenses/mit/)
-
-## 📫 Contacto
-- Website: [Portfolio.com](https://moestilos.github.io/portfolio/#)
-- GitHub: [@moestilos](https://github.com/moestilos)
-- LinkedIn: [Guillermo Mateos Santos Aguilera](https://www.linkedin.com/in/guillermo-mateos-de-los-santos-aguilera-02427b260/)
+```
+src/app/components/   secciones de la página (hero, proyectos, trayectoria, stack, servicios, contacto)
+src/app/shared/       directiva de aparición al hacer scroll
+src/styles.css        tokens, tema y estilos de todas las secciones
+public/               fotos, capturas de proyectos, CV, fuentes e imagen para compartir
+```

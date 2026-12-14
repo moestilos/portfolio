@@ -22,11 +22,38 @@
     })();
   </script>
 
-  <!-- Open Graph -->
+  <link rel="canonical" href="https://portfolio-one-lovat-83.vercel.app/">
+
+  <!-- Al compartir el enlace (LinkedIn, WhatsApp, X): las URLs tienen que ser absolutas o no salen -->
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Guillermo Mateos">
+  <meta property="og:url" content="https://portfolio-one-lovat-83.vercel.app/">
   <meta property="og:title" content="Guillermo Mateos · Desarrollador Full-Stack">
   <meta property="og:description" content="Creo aplicaciones web modernas y automatizo el trabajo manual que hay detrás. Angular · Next.js · Python · n8n · Integraciones con IA">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="images/guillermo.jpg">
+  <meta property="og:image" content="https://portfolio-one-lovat-83.vercel.app/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Guillermo Mateos, desarrollador full-stack en Sevilla">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Guillermo Mateos",
+    "jobTitle": "Desarrollador full-stack",
+    "url": "https://portfolio-one-lovat-83.vercel.app/",
+    "image": "https://portfolio-one-lovat-83.vercel.app/images/guillermo.webp",
+    "address": { "@type": "PostalAddress", "addressLocality": "Sevilla", "addressCountry": "ES" },
+    "knowsAbout": ["Angular", "Next.js", "Python", "n8n", "Automatización", "Inteligencia artificial"],
+    "sameAs": [
+      "https://www.linkedin.com/in/guillermo-mateos-de-los-santos-aguilera-02427b260/",
+      "https://github.com/moestilos",
+      "https://aguilerastudio.dev"
+    ]
+  }
+  </script>
 </head>
 <body>
   <app-root></app-root>
