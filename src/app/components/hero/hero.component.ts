@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { CV_PDF, openCv } from '../cv-viewer/cv-viewer.component';
 
 const TILT_X_DEG = 4;
 const TILT_Y_DEG = 5;
@@ -21,6 +22,8 @@ export class HeroComponent {
     { num: '2+', label: 'Años en proyectos reales' },
   ];
   nowStack = ['Angular', 'n8n', 'IA'];
+  readonly cvPdf = CV_PDF;
+  readonly openCv = openCv;
 
   // Inclinación suave de la foto siguiendo el ratón (como el escaparate de Aguilera Studio).
   tilt(e: PointerEvent): void {

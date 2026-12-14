@@ -1,5 +1,6 @@
 import { Component, OnInit, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { CV_PDF, openCv } from '../cv-viewer/cv-viewer.component';
 
 interface NavLink {
   label: string;
@@ -17,6 +18,12 @@ export class NavbarComponent implements OnInit {
   mobileOpen = false;
   activeSection = 'hero';
   dark = document.documentElement.dataset['theme'] === 'dark';
+  readonly cvPdf = CV_PDF;
+  readonly openCv = openCv;
+  readonly email = 'guillermo.moestilos@gmail.com';
+
+  @HostListener('document:keydown.escape')
+  closeMenu(): void { this.mobileOpen = false; }
 
   // El tema inicial lo pone el script de index.html (preferencia guardada o la del sistema).
   toggleTheme(): void {
@@ -65,8 +72,9 @@ export class NavbarComponent implements OnInit {
   navigate(e: Event, href: string): void {
     e.preventDefault();
     const id = href.replace('#', '');
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
     this.mobileOpen = false;
+    // Al fotograma siguiente: con el menú abierto la página está bloqueada y el scroll suave no arrancaría.
+    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }));
   }
 
   isActive(href: string): boolean {

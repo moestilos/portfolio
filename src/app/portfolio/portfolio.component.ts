@@ -8,6 +8,7 @@ import { AboutComponent } from '../components/about/about.component';
 import { ExperienceComponent } from '../components/experience/experience.component';
 import { ContactComponent } from '../components/contact/contact.component';
 import { FooterComponent } from '../components/footer/footer.component';
+import { CvViewerComponent } from '../components/cv-viewer/cv-viewer.component';
 
 const BACK_TOP_FROM_PX = 600;
 
@@ -24,6 +25,7 @@ const BACK_TOP_FROM_PX = 600;
     ExperienceComponent,
     ContactComponent,
     FooterComponent,
+    CvViewerComponent,
   ],
   template: `
     <app-navbar />
@@ -36,6 +38,7 @@ const BACK_TOP_FROM_PX = 600;
       <app-contact />
     </main>
     <app-footer />
+    <app-cv-viewer />
 
     <button class="top-btn" [class.off]="!showBackTop" type="button" (click)="scrollTop()" aria-label="Volver arriba" [attr.tabindex]="showBackTop ? null : -1">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>

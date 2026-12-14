@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { CV_PDF, openCv } from '../cv-viewer/cv-viewer.component';
 
 @Component({
   selector: 'app-footer',
@@ -17,6 +18,7 @@ import { CommonModule } from '@angular/common';
         <a href="#experience">Trayectoria</a>
         <a href="#skills">Stack</a>
         <a href="#contact">Contacto</a>
+        <a [href]="cvPdf" (click)="openCv($event)">CV</a>
         <a href="https://www.linkedin.com/in/guillermo-mateos-de-los-santos-aguilera-02427b260/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/moestilos" target="_blank" rel="noopener">GitHub</a>
       </nav>
@@ -27,4 +29,6 @@ import { CommonModule } from '@angular/common';
 })
 export class FooterComponent {
   year = new Date().getFullYear();
+  readonly cvPdf = CV_PDF;
+  readonly openCv = openCv;
 }

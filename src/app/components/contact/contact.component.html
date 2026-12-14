@@ -8,7 +8,7 @@
         <div class="case-acts" style="margin-top:24px">
           <a class="btn btn-p" [href]="'mailto:' + email">Escribirme
             <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
-          <a class="btn btn-o" href="images/Guillermo Mateos Santos CV.pdf" download>Descargar CV</a>
+          <a class="btn btn-o" [href]="cvPdf" (click)="openCv($event)">Ver CV</a>
         </div>
       </div>
 

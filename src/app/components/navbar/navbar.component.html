@@ -1,4 +1,4 @@
-<header class="hd" [class.scrolled]="scrolled">
+<header class="hd" [class.scrolled]="scrolled" [class.menu]="mobileOpen">
   <div class="wrap hd-in">
     <a class="brand" href="#hero" (click)="navigate($event, '#hero')" aria-label="Guillermo Mateos, inicio">
       Guillermo Mateos <span>· Full-Stack</span>
@@ -18,23 +18,53 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         }
       </button>
+      <a class="btn btn-g btn-sm" [href]="cvPdf" (click)="openCv($event)">Ver CV</a>
       <a class="btn btn-p btn-sm" href="#contact" (click)="navigate($event, '#contact')">Hablemos</a>
-      <button class="icon-btn menu-btn" type="button" (click)="mobileOpen = !mobileOpen" [attr.aria-expanded]="mobileOpen" aria-controls="mnav" aria-label="Menú">
-        @if (mobileOpen) {
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        } @else {
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        }
+      <button class="icon-btn menu-btn" type="button" (click)="mobileOpen = !mobileOpen" [attr.aria-expanded]="mobileOpen" aria-controls="mnav" [attr.aria-label]="mobileOpen ? 'Cerrar menú' : 'Abrir menú'">
+        <span class="burger" aria-hidden="true"><i></i><i></i></span>
       </button>
     </div>
   </div>
-
-  @if (mobileOpen) {
-    <nav class="mnav" id="mnav" aria-label="Secciones">
-      @for (link of links; track link.href) {
-        <a [href]="link.href" (click)="navigate($event, link.href)">{{ link.label }}</a>
-      }
-      <a class="btn btn-p" href="#contact" (click)="navigate($event, '#contact')">Hablemos</a>
-    </nav>
-  }
+  <span class="hd-progress" aria-hidden="true"></span>
 </header>
+
+<!-- Fuera del <header>: su backdrop-filter haría que position:fixed se midiera contra la cabecera y no contra la pantalla -->
+<div class="mnav" id="mnav" [class.open]="mobileOpen">
+  <nav aria-label="Secciones">
+    <ol>
+      @for (link of links; track link.href; let i = $index) {
+        <li [style.--i]="i">
+          <a [href]="link.href" [class.on]="isActive(link.href)" [attr.aria-current]="isActive(link.href) ? 'true' : null" (click)="navigate($event, link.href)">
+            <span class="mnav-n">0{{ i + 1 }}</span>
+            {{ link.label }}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+        </li>
+      }
+    </ol>
+  </nav>
+
+  <div class="mnav-foot" [style.--i]="links.length">
+    <div class="mnav-acts">
+      <a class="btn btn-p" href="#contact" (click)="navigate($event, '#contact')">Hablemos</a>
+      <a class="btn btn-o" [href]="cvPdf" (click)="mobileOpen = false; openCv($event)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+        Ver CV
+      </a>
+    </div>
+    <div class="mnav-meta">
+      <span class="status"><span class="live"></span>Disponible · Sevilla</span>
+      <div class="mnav-soc">
+        <a [href]="'mailto:' + email" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/guillermo-mateos-de-los-santos-aguilera-02427b260/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.84-2.06 3.78-2.06 4.04 0 4.79 2.66 4.79 6.12V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>
+        </a>
+        <a href="https://github.com/moestilos" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
